@@ -25,6 +25,9 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import mx.trekko.app.auth.ProfileScreen
+import mx.trekko.app.feature.itineraries.GenerateItineraryScreen
+import mx.trekko.app.feature.itineraries.ItinerariesScreen
+import mx.trekko.app.feature.itineraries.ItineraryDetailScreen
 
 private val topLevelRoutes: Set<NavKey> = setOf(
     HomeRoute,
@@ -88,67 +91,4 @@ fun MainNavHost(session: SessionState.LoggedIn) {
             backStack = backStack,
             modifier = Modifier.padding(innerPadding),
             onBack = { backStack.removeLastOrNull() },
-            entryDecorators = listOf(
-                rememberSaveableStateHolderNavEntryDecorator(),
-                rememberViewModelStoreNavEntryDecorator()
-            ),
-            entryProvider = entryProvider {
-                entry<HomeRoute> {
-                    HomePlaceholderScreen(
-                        session = session,
-                        onCatalog = { currentTab = TopLevelDestination.CATALOG.ordinal },
-                        onItineraries = {
-                            currentTab = TopLevelDestination.ITINERARIES.ordinal
-                        },
-                        onProfile = { currentTab = TopLevelDestination.PROFILE.ordinal }
-                    )
-                }
-                entry<CatalogRoute> {
-                    CatalogPlaceholderScreen(
-                        onPoiClick = { poiId -> backStack.add(PoiDetailRoute(poiId)) }
-                    )
-                }
-                entry<PoiDetailRoute> { route ->
-                    PoiPlaceholderScreen(
-                        poiId = route.poiId,
-                        onBack = { backStack.removeLastOrNull() }
-                    )
-                }
-                entry<GenerateRoute> {
-                    GeneratePlaceholderScreen(
-                        onGenerated = { itineraryId ->
-                            backStack.add(ItineraryResultRoute(itineraryId))
-                        },
-                        onBack = { backStack.removeLastOrNull() }
-                    )
-                }
-                entry<ItineraryResultRoute> { route ->
-                    ResultPlaceholderScreen(
-                        itineraryId = route.itineraryId,
-                        onBack = { backStack.removeLastOrNull() }
-                    )
-                }
-                entry<ItinerariesRoute> {
-                    ItinerariesPlaceholderScreen(
-                        onGenerate = { backStack.add(GenerateRoute) },
-                        onOpen = { itineraryId ->
-                            backStack.add(ItineraryResultRoute(itineraryId))
-                        }
-                    )
-                }
-                entry<ProfileRoute> {
-                    ProfileScreen(session = session)
-                }
-                entry<MapRoute> {
-                    MapPlaceholderScreen(onBack = { backStack.removeLastOrNull() })
-                }
-                entry<HostPoiRoute> { route ->
-                    HostPlaceholderScreen(
-                        poiId = route.poiId,
-                        onBack = { backStack.removeLastOrNull() }
-                    )
-                }
-            }
-        )
-    }
-}
+            entryDecorators =

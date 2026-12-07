@@ -18,6 +18,8 @@ import mx.trekko.app.data.repository.CatalogRepository
 import mx.trekko.app.data.repository.ItineraryRepository
 import mx.trekko.app.data.repository.UserRepository
 
+import mx.trekko.app.data.local.LocalItineraryRepository
+
 @Module
 @InstallIn(SingletonComponent::class)
 object RepositoryModule {
@@ -47,6 +49,5 @@ object RepositoryModule {
     @Provides
     @Singleton
     fun provideItineraryRepository(
-        fake: FakeItineraryRepository
-    ): ItineraryRepository = fake
-}
+        local: LocalItineraryRepository
+    ): ItineraryRepository = local
