@@ -11,14 +11,12 @@ import mx.trekko.app.auth.firebase.FirebaseAuthRepository
 import mx.trekko.app.auth.firebase.FirebaseUserRepository
 import mx.trekko.app.auth.local.LocalAuthRepository
 import mx.trekko.app.data.fake.FakeCatalogRepository
-import mx.trekko.app.data.fake.FakeItineraryRepository
 import mx.trekko.app.data.fake.FakeUserRepository
+import mx.trekko.app.data.local.LocalItineraryRepository
 import mx.trekko.app.data.repository.AuthRepository
 import mx.trekko.app.data.repository.CatalogRepository
 import mx.trekko.app.data.repository.ItineraryRepository
 import mx.trekko.app.data.repository.UserRepository
-
-import mx.trekko.app.data.local.LocalItineraryRepository
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -51,3 +49,4 @@ object RepositoryModule {
     fun provideItineraryRepository(
         local: LocalItineraryRepository
     ): ItineraryRepository = local
+}

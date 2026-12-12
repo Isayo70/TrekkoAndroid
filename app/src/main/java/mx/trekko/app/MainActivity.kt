@@ -8,9 +8,9 @@ import androidx.compose.runtime.getValue
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dagger.hilt.android.AndroidEntryPoint
-import mx.trekko.app.common.theme.BaselineTheme
 import mx.trekko.app.navigation.SessionViewModel
 import mx.trekko.app.navigation.TrekkoAppRoot
+import mx.trekko.app.ui.theme.TrekkoTheme
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -18,7 +18,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            BaselineTheme {
+            TrekkoTheme {
                 val sessionViewModel: SessionViewModel = hiltViewModel()
                 val sessionState by sessionViewModel.state.collectAsStateWithLifecycle()
                 TrekkoAppRoot(sessionState = sessionState)

@@ -24,10 +24,15 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
-import mx.trekko.app.auth.ProfileScreen
+import mx.trekko.app.feature.catalog.CatalogScreen
+import mx.trekko.app.feature.catalog.PoiDetailScreen
+import mx.trekko.app.feature.home.HomeScreen
 import mx.trekko.app.feature.itineraries.GenerateItineraryScreen
 import mx.trekko.app.feature.itineraries.ItinerariesScreen
 import mx.trekko.app.feature.itineraries.ItineraryDetailScreen
+import mx.trekko.app.feature.map.MapScreen
+import mx.trekko.app.feature.profile.ProfileEditScreen
+import mx.trekko.app.feature.profile.ProfileScreen
 
 private val topLevelRoutes: Set<NavKey> = setOf(
     HomeRoute,
@@ -91,4 +96,86 @@ fun MainNavHost(session: SessionState.LoggedIn) {
             backStack = backStack,
             modifier = Modifier.padding(innerPadding),
             onBack = { backStack.removeLastOrNull() },
-            entryDecorators =
+            entryDecorators = listOf(
+                rememberSaveableStateHolderNavEntryDecorator(),
+                rememberViewModelStoreNavEntryDecorator()
+            ),
+            entryProvider = entryProvider {
+                entry<HomeRoute> {
+                    HomeScreen(
+                        session = session,
+                        onCatalog = { currentTab = TopLevelDestination.CATALOG.ordinal },
+                        onItineraries = { currentTab = TopLevelDestination.ITINERARIES.ordinal },
+                        onProfile = { currentTab = TopLevelDestination.PROFILE.ordinal },
+                        onPoiClick = { poiId -> backStack.add(PoiDetailRoute(poiId)) },
+                        onRouteClick = { currentTab = TopLevelDestination.ITINERARIES.ordinal }
+                    )
+                }
+                entry<CatalogRoute> {
+                    CatalogScreen(
+                        onPoiClick = { poiId -> backStack.add(PoiDetailRoute(poiId)) },
+                        onOpenMap = { backStack.add(MapRoute) }
+                    )
+                }
+                entry<PoiDetailRoute> { route ->
+                    PoiDetailScreen(
+                        poiId = route.poiId,
+                        onBack = { backStack.removeLastOrNull() },
+                        onPoiClick = { nextPoiId -> backStack.add(PoiDetailRoute(nextPoiId)) },
+                        onOpenMap = { backStack.add(MapRoute) }
+                    )
+                }
+                entry<MapRoute> {
+                    MapScreen(
+                        onBack = { backStack.removeLastOrNull() },
+                        onPoiClick = { poiId -> backStack.add(PoiDetailRoute(poiId)) }
+                    )
+                }
+                entry<ItinerariesRoute> {
+                    ItinerariesScreen(
+                        onGenerate = { backStack.add(GenerateRoute) },
+                        onOpen = { itineraryId ->
+                            backStack.add(ItineraryResultRoute(itineraryId))
+                        }
+                    )
+                }
+                entry<GenerateRoute> {
+                    GenerateItineraryScreen(
+                        userId = session.userId,
+                        onGenerated = { itineraryId ->
+                            backStack.removeLastOrNull()
+                            backStack.add(ItineraryResultRoute(itineraryId))
+                        },
+                        onBack = { backStack.removeLastOrNull() }
+                    )
+                }
+                entry<ItineraryResultRoute> { route ->
+                    ItineraryDetailScreen(
+                        itineraryId = route.itineraryId,
+                        onBack = { backStack.removeLastOrNull() }
+                    )
+                }
+                entry<ProfileRoute> {
+                    ProfileScreen(
+                        session = session,
+                        onEditProfile = { backStack.add(ProfileEditRoute) },
+                        onPoiClick = { poiId -> backStack.add(PoiDetailRoute(poiId)) },
+                        onRouteClick = { currentTab = TopLevelDestination.ITINERARIES.ordinal }
+                    )
+                }
+                entry<ProfileEditRoute> {
+                    ProfileEditScreen(
+                        session = session,
+                        onBack = { backStack.removeLastOrNull() }
+                    )
+                }
+                entry<HostPoiRoute> { route ->
+                    HostPlaceholderScreen(
+                        poiId = route.poiId,
+                        onBack = { backStack.removeLastOrNull() }
+                    )
+                }
+            }
+        )
+    }
+}
