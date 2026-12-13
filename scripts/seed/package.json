@@ -1,0 +1,13 @@
+{
+  "name": "trekko-firestore-seed",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Seed idempotente de colecciones iniciales para Trekko en Cloud Firestore",
+  "scripts": {
+    "seed": "node seed.mjs"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.0"
+  }
+}

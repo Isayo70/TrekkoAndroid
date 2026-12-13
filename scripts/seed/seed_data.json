@@ -1,0 +1,102 @@
+{
+  "municipalities": [
+    { "id": "ags", "nombre": "Aguascalientes", "estado": "Aguascalientes", "latitud": 21.8853, "longitud": -102.2916, "activo": true, "orden": 1 },
+    { "id": "cal", "nombre": "Calvillo", "estado": "Aguascalientes", "latitud": 21.8469, "longitud": -102.7186, "activo": true, "orden": 2 },
+    { "id": "asientos", "nombre": "Real de Asientos", "estado": "Aguascalientes", "latitud": 22.2386, "longitud": -102.0903, "activo": true, "orden": 3 },
+    { "id": "sjg", "nombre": "San José de Gracia", "estado": "Aguascalientes", "latitud": 22.1500, "longitud": -102.4167, "activo": true, "orden": 4 },
+    { "id": "pab", "nombre": "Pabellón de Hidalgo", "estado": "Aguascalientes", "latitud": 22.1833, "longitud": -102.3333, "activo": true, "orden": 5 }
+  ],
+  "categories": [
+    { "id": "naturaleza", "nombre": "Naturaleza", "icono": "forest", "orden": 1, "activo": true },
+    { "id": "aventura", "nombre": "Aventura", "icono": "hiking", "orden": 2, "activo": true },
+    { "id": "cultura", "nombre": "Cultura", "icono": "museum", "orden": 3, "activo": true },
+    { "id": "gastronomia", "nombre": "Gastronomía", "icono": "restaurant", "orden": 4, "activo": true },
+    { "id": "hospedaje", "nombre": "Hospedaje", "icono": "hotel", "orden": 5, "activo": true }
+  ],
+  "pois": [
+    { "id": "poi-fonda-rosa", "nombre": "Fonda Rosa", "categoriaId": "gastronomia", "municipioId": "cal", "descripcion": "Cocina tradicional de Calvillo con guayaba y platillos de temporada.", "direccion": "Centro de Calvillo", "latitud": 21.8469, "longitud": -102.7186, "horario": "Lun a dom 9:00–18:00", "costo": 180.0, "unidadCosto": "promedio", "duracionEstimadaMin": 60, "telefono": "4491234567", "whatsapp": "524491234567", "fotos": [], "calificacion": 4.5, "autorNombre": "Trekko", "autorHandle": "@trekko", "publicado": true, "destacado": false },
+    { "id": "poi-guayaba-dulce", "nombre": "Guayaba Dulce", "categoriaId": "gastronomia", "municipioId": "cal", "descripcion": "Dulces, conservas y pan de guayaba hecho en el pueblo.", "direccion": "Mercado de Calvillo", "latitud": 21.8475, "longitud": -102.7175, "horario": "Lun a sáb 8:00–19:00", "costo": 120.0, "unidadCosto": "promedio", "duracionEstimadaMin": 45, "telefono": "4491234568", "whatsapp": "524491234568", "fotos": [], "calificacion": 4.6, "autorNombre": "Trekko", "autorHandle": "@trekko", "publicado": true, "destacado": false },
+    { "id": "poi-presa-malpaso", "nombre": "Presa Malpaso", "categoriaId": "aventura", "municipioId": "cal", "descripcion": "Mirador, caminata y vistas a la presa. Llevar agua y protector solar.", "direccion": "Carretera a Malpaso", "latitud": 21.8900, "longitud": -102.7600, "horario": "Mar a dom 8:00–17:00", "costo": 50.0, "unidadCosto": "promedio", "duracionEstimadaMin": 120, "telefono": "4491234569", "whatsapp": "524491234569", "fotos": [], "calificacion": 4.7, "autorNombre": "Trekko", "autorHandle": "@trekko", "publicado": true, "destacado": true },
+    { "id": "poi-mercado-san-marcos", "nombre": "Mercado de San Marcos", "categoriaId": "gastronomia", "municipioId": "ags", "descripcion": "Antojitos, birria y productos locales en el corazón de la feria.", "direccion": "Av. San Marcos, Aguascalientes", "latitud": 21.8790, "longitud": -102.3040, "horario": "Lun a dom 8:00–20:00", "costo": 150.0, "unidadCosto": "promedio", "duracionEstimadaMin": 90, "telefono": "4491234570", "whatsapp": "524491234570", "fotos": [], "calificacion": 4.5, "autorNombre": "Trekko", "autorHandle": "@trekko", "publicado": true, "destacado": false },
+    { "id": "poi-museo-descubre", "nombre": "Museo Descubre", "categoriaId": "cultura", "municipioId": "ags", "descripcion": "Museo interactivo de ciencia y tecnología para toda la familia.", "direccion": "Av. del Museo, Aguascalientes", "latitud": 21.9100, "longitud": -102.3100, "horario": "Mar a dom 10:00–18:00", "costo": 120.0, "unidadCosto": "promedio", "duracionEstimadaMin": 120, "telefono": "4491234571", "whatsapp": "524491234571", "fotos": [], "calificacion": 4.6, "autorNombre": "Trekko", "autorHandle": "@trekko", "publicado": true, "destacado": true },
+    { "id": "poi-cafe-plaza", "nombre": "Café La Plaza", "categoriaId": "gastronomia", "municipioId": "ags", "descripcion": "Café de especialidad y panadería artesanal frente a la plaza.", "direccion": "Centro de Aguascalientes", "latitud": 21.8800, "longitud": -102.2960, "horario": "Lun a dom 7:00–21:00", "costo": 90.0, "unidadCosto": "promedio", "duracionEstimadaMin": 45, "telefono": "4491234572", "whatsapp": "524491234572", "fotos": [], "calificacion": 4.5, "autorNombre": "Trekko", "autorHandle": "@trekko", "publicado": true, "destacado": false },
+    { "id": "poi-parroquia-asientos", "nombre": "Parroquia de Nuestra Señora", "categoriaId": "cultura", "municipioId": "asientos", "descripcion": "Templo histórico del centro de Real de Asientos.", "direccion": "Plaza principal, Real de Asientos", "latitud": 22.2386, "longitud": -102.0903, "horario": "Lun a dom 8:00–18:00", "costo": 0.0, "unidadCosto": "Gratis", "duracionEstimadaMin": 45, "telefono": "4491234573", "whatsapp": "524491234573", "fotos": [], "calificacion": 4.6, "autorNombre": "Trekko", "autorHandle": "@trekko", "publicado": true, "destacado": false },
+    { "id": "poi-minas-parian", "nombre": "Minas del Parián", "categoriaId": "aventura", "municipioId": "asientos", "descripcion": "Recorrido guiado por minas históricas y túneles.", "direccion": "Camino a las minas, Real de Asientos", "latitud": 22.2450, "longitud": -102.0850, "horario": "Mar a dom 10:00–17:00", "costo": 80.0, "unidadCosto": "promedio", "duracionEstimadaMin": 90, "telefono": "4491234574", "whatsapp": "524491234574", "fotos": [], "calificacion": 4.7, "autorNombre": "Trekko", "autorHandle": "@trekko", "publicado": true, "destacado": true },
+    { "id": "poi-quesos-tunel", "nombre": "Quesos El Túnel", "categoriaId": "gastronomia", "municipioId": "asientos", "descripcion": "Quesos artesanales y productos de la región.", "direccion": "Carretera a Asientos", "latitud": 22.2300, "longitud": -102.1000, "horario": "Lun a sáb 9:00–18:00", "costo": 100.0, "unidadCosto": "promedio", "duracionEstimadaMin": 40, "telefono": "4491234575", "whatsapp": "524491234575", "fotos": [], "calificacion": 4.5, "autorNombre": "Trekko", "autorHandle": "@trekko", "publicado": true, "destacado": false },
+    { "id": "poi-cristo-roto", "nombre": "Cristo Roto", "categoriaId": "cultura", "municipioId": "sjg", "descripcion": "Santuario con vista a la sierra y al lago.", "direccion": "Cerro del Cristo, San José de Gracia", "latitud": 22.1600, "longitud": -102.4200, "horario": "Lun a dom 8:00–18:00", "costo": 30.0, "unidadCosto": "promedio", "duracionEstimadaMin": 90, "telefono": "4491234576", "whatsapp": "524491234576", "fotos": [], "calificacion": 4.8, "autorNombre": "Trekko", "autorHandle": "@trekko", "publicado": true, "destacado": true },
+    { "id": "poi-presa-calles", "nombre": "Presa Plutarco Elías Calles", "categoriaId": "aventura", "municipioId": "sjg", "descripcion": "Paseo, pesca deportiva y miradores alrededor de la presa.", "direccion": "Presa Calles, San José de Gracia", "latitud": 22.1400, "longitud": -102.4300, "horario": "Mar a dom 8:00–17:00", "costo": 40.0, "unidadCosto": "promedio", "duracionEstimadaMin": 120, "telefono": "4491234577", "whatsapp": "524491234577", "fotos": [], "calificacion": 4.7, "autorNombre": "Trekko", "autorHandle": "@trekko", "publicado": true, "destacado": true },
+    { "id": "poi-artesanias-sierra", "nombre": "Artesanías de la Sierra", "categoriaId": "cultura", "municipioId": "sjg", "descripcion": "Textiles, madera y piezas hechas por artesanos locales.", "direccion": "Centro de San José de Gracia", "latitud": 22.1500, "longitud": -102.4167, "horario": "Lun a sáb 9:00–18:00", "costo": 200.0, "unidadCosto": "promedio", "duracionEstimadaMin": 60, "telefono": "4491234578", "whatsapp": "524491234578", "fotos": [], "calificacion": 4.5, "autorNombre": "Trekko", "autorHandle": "@trekko", "publicado": true, "destacado": false },
+    { "id": "poi-cabanas-sierra", "nombre": "Cabañas Sierra Escondida", "categoriaId": "hospedaje", "municipioId": "sjg", "descripcion": "Cabañas equipadas entre los bosques de la sierra, con vista al valle y acceso a senderos.", "direccion": "Camino a la Sierra, San José de Gracia", "latitud": 22.1550, "longitud": -102.4100, "horario": "Recepción 8:00–20:00", "costo": 1500.0, "unidadCosto": "/ noche", "duracionEstimadaMin": 0, "telefono": "4491234590", "whatsapp": "524491234590", "fotos": [], "calificacion": 4.6, "autorNombre": "Trekko", "autorHandle": "@trekko", "publicado": true, "destacado": false },
+    { "id": "poi-hacienda-pabellon", "nombre": "Hacienda de Pabellón", "categoriaId": "cultura", "municipioId": "pab", "descripcion": "Casona histórica y recorrido por la ruta de la Independencia.", "direccion": "Pabellón de Hidalgo", "latitud": 22.1833, "longitud": -102.3333, "horario": "Mar a dom 9:00–17:00", "costo": 60.0, "unidadCosto": "promedio", "duracionEstimadaMin": 90, "telefono": "4491234579", "whatsapp": "524491234579", "fotos": [], "calificacion": 4.6, "autorNombre": "Trekko", "autorHandle": "@trekko", "publicado": true, "destacado": true },
+    { "id": "poi-ruta-pan", "nombre": "Ruta del Pan", "categoriaId": "gastronomia", "municipioId": "pab", "descripcion": "Pan tradicional, hornos de leña y degustación local.", "direccion": "Centro de Pabellón de Hidalgo", "latitud": 22.1840, "longitud": -102.3340, "horario": "Lun a sáb 7:00–19:00", "costo": 120.0, "unidadCosto": "promedio", "duracionEstimadaMin": 75, "telefono": "4491234580", "whatsapp": "524491234580", "fotos": [], "calificacion": 4.5, "autorNombre": "Trekko", "autorHandle": "@trekko", "publicado": true, "destacado": false },
+    { "id": "poi-mirador-valle", "nombre": "Mirador del Valle", "categoriaId": "aventura", "municipioId": "pab", "descripcion": "Mirador natural con vista al valle y la sierra.", "direccion": "Camino al mirador, Pabellón de Hidalgo", "latitud": 22.1900, "longitud": -102.3400, "horario": "Lun a dom 7:00–18:00", "costo": 0.0, "unidadCosto": "Gratis", "duracionEstimadaMin": 60, "telefono": "4491234581", "whatsapp": "524491234581", "fotos": [], "calificacion": 4.5, "autorNombre": "Trekko", "autorHandle": "@trekko", "publicado": true, "destacado": false }
+  ],
+  "routes": [
+    {
+      "id": "route-sjg-2-dias",
+      "titulo": "San José de Gracia en 2 días",
+      "descripcion": "Dos días entre el pueblo mágico, la presa Plutarco Elías Calles, el Cristo Roto y artesanías de la sierra.",
+      "categoriaId": "aventura",
+      "municipioId": "sjg",
+      "dias": 2,
+      "duracionMin": 420,
+      "duracionMaxMin": 540,
+      "costoTotal": 270.0,
+      "calificacion": 4.7,
+      "autorNombre": "Trekko",
+      "autorHandle": "@trekko",
+      "portadaUrl": "https://trekko.mx/media/routes/sjg-2-dias.webp",
+      "tipo": "trekko_original",
+      "publicado": true,
+      "paradas": [
+        { "poiId": "poi-cristo-roto", "dia": 1, "orden": 1, "horaInicio": "09:30", "duracionMin": 90, "costo": 30.0, "poiNombre": "Cristo Roto", "poiDescripcion": "Santuario con vista a la sierra y al lago.", "poiFoto": "", "latitud": 22.1600, "longitud": -102.4200, "nota": "Llevar gorra y agua" },
+        { "poiId": "poi-presa-calles", "dia": 1, "orden": 2, "horaInicio": "12:00", "duracionMin": 120, "costo": 40.0, "poiNombre": "Presa Plutarco Elías Calles", "poiDescripcion": "Paseo, pesca deportiva y miradores alrededor de la presa.", "poiFoto": "", "latitud": 22.1400, "longitud": -102.4300, "nota": "Recorrido en lancha opcional" },
+        { "poiId": "poi-artesanias-sierra", "dia": 2, "orden": 1, "horaInicio": "10:00", "duracionMin": 60, "costo": 200.0, "poiNombre": "Artesanías de la Sierra", "poiDescripcion": "Textiles, madera y piezas hechas por artesanos locales.", "poiFoto": "", "latitud": 22.1500, "longitud": -102.4167, "nota": "Compra de recuerdos locales" }
+      ]
+    },
+    {
+      "id": "route-calvillo-guayaba",
+      "titulo": "Ruta de la Guayaba en Calvillo",
+      "descripcion": "Recorrido gastronómico y panorámico por el centro de Calvillo, sus dulces típicos y la Presa Malpaso.",
+      "categoriaId": "gastronomia",
+      "municipioId": "cal",
+      "dias": 1,
+      "duracionMin": 270,
+      "duracionMaxMin": 330,
+      "costoTotal": 350.0,
+      "calificacion": 4.6,
+      "autorNombre": "Trekko",
+      "autorHandle": "@trekko",
+      "portadaUrl": "https://trekko.mx/media/routes/calvillo-guayaba.webp",
+      "tipo": "trekko_original",
+      "publicado": true,
+      "paradas": [
+        { "poiId": "poi-guayaba-dulce", "dia": 1, "orden": 1, "horaInicio": "09:30", "duracionMin": 45, "costo": 120.0, "poiNombre": "Guayaba Dulce", "poiDescripcion": "Dulces, conservas y pan de guayaba hecho en el pueblo.", "poiFoto": "", "latitud": 21.8475, "longitud": -102.7175, "nota": "Degustación de pan de guayaba" },
+        { "poiId": "poi-fonda-rosa", "dia": 1, "orden": 2, "horaInicio": "11:00", "duracionMin": 60, "costo": 180.0, "poiNombre": "Fonda Rosa", "poiDescripcion": "Cocina tradicional de Calvillo con guayaba y platillos de temporada.", "poiFoto": "", "latitud": 21.8469, "longitud": -102.7186, "nota": "Almuerzo tradicional" },
+        { "poiId": "poi-presa-malpaso", "dia": 1, "orden": 3, "horaInicio": "13:00", "duracionMin": 120, "costo": 50.0, "poiNombre": "Presa Malpaso", "poiDescripcion": "Mirador, caminata y vistas a la presa.", "poiFoto": "", "latitud": 21.8900, "longitud": -102.7600, "nota": "Cierre con vista al atardecer" }
+      ]
+    },
+    {
+      "id": "route-asientos-minero",
+      "titulo": "Real de Asientos histórico y minero",
+      "descripcion": "Visita cultural por el templo principal, túneles de las Minas del Parián y quesos artesanales.",
+      "categoriaId": "cultura",
+      "municipioId": "asientos",
+      "dias": 1,
+      "duracionMin": 210,
+      "duracionMaxMin": 270,
+      "costoTotal": 180.0,
+      "calificacion": 4.6,
+      "autorNombre": "Trekko",
+      "autorHandle": "@trekko",
+      "portadaUrl": "https://trekko.mx/media/routes/asientos-minero.webp",
+      "tipo": "trekko_original",
+      "publicado": true,
+      "paradas": [
+        { "poiId": "poi-parroquia-asientos", "dia": 1, "orden": 1, "horaInicio": "09:30", "duracionMin": 45, "costo": 0.0, "poiNombre": "Parroquia de Nuestra Señora", "poiDescripcion": "Templo histórico del centro de Real de Asientos.", "poiFoto": "", "latitud": 22.2386, "longitud": -102.0903, "nota": "Inicio en la plaza principal" },
+        { "poiId": "poi-minas-parian", "dia": 1, "orden": 2, "horaInicio": "10:45", "duracionMin": 90, "costo": 80.0, "poiNombre": "Minas del Parián", "poiDescripcion": "Recorrido guiado por minas históricas y túneles.", "poiFoto": "", "latitud": 22.2450, "longitud": -102.0850, "nota": "Calzado cómodo recomendado" },
+        { "poiId": "poi-quesos-tunel", "dia": 1, "orden": 3, "horaInicio": "13:00", "duracionMin": 40, "costo": 100.0, "poiNombre": "Quesos El Túnel", "poiDescripcion": "Quesos artesanales y productos de la región.", "poiFoto": "", "latitud": 22.2300, "longitud": -102.1000, "nota": "Parada gastronómica de regreso" }
+      ]
+    }
+  ]
+}

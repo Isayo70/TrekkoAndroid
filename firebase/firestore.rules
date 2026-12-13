@@ -1,0 +1,83 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function validString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function validSavedIds(data) {
+      return !('savedIds' in data)
+        || (data.savedIds is list && data.savedIds.size() <= 200);
+    }
+
+    function validItinerary(data) {
+      return validString(data.titulo, 2, 120)
+        && (!('descripcion' in data) || (data.descripcion is string && data.descripcion.size() <= 800))
+        && validString(data.municipioId, 2, 40)
+        && data.dias is int && data.dias >= 1 && data.dias <= 15
+        && data.presupuesto is number && data.presupuesto >= 0
+        && data.costoTotal is number && data.costoTotal >= 0
+        && data.duracionTotalMin is int && data.duracionTotalMin >= 0
+        && (!('intereses' in data) || (data.intereses is list && data.intereses.size() <= 10))
+        && data.paradas is list && data.paradas.size() >= 1 && data.paradas.size() <= 40
+        && data.origen in ['ruta', 'generado']
+        && data.offlinePackStatus in ['descargado', 'pendiente', 'no_descargado'];
+    }
+
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid)
+        && validString(request.resource.data.nombre, 2, 80)
+        && request.resource.data.correo is string
+        && request.resource.data.modo == 'explorador'
+        && validSavedIds(request.resource.data);
+      allow update: if isOwner(uid)
+        && request.resource.data.correo == resource.data.correo
+        && request.resource.data.modo == resource.data.modo
+        && validString(request.resource.data.nombre, 2, 80)
+        && validSavedIds(request.resource.data);
+      allow delete: if false;
+    }
+
+    match /categories/{id} {
+      allow read: if resource.data.activo == true;
+      allow write: if false;
+    }
+
+    match /municipalities/{id} {
+      allow read: if resource.data.activo == true;
+      allow write: if false;
+    }
+
+    match /pois/{id} {
+      allow read: if resource.data.publicado == true;
+      allow write: if false;
+    }
+
+    match /routes/{id} {
+      allow read: if resource.data.publicado == true;
+      allow write: if false;
+    }
+
+    match /itineraries/{id} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn()
+        && request.resource.data.userId == request.auth.uid
+        && validItinerary(request.resource.data);
+      allow update: if isSignedIn()
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.userId == resource.data.userId
+        && validItinerary(request.resource.data);
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+  }
+}
