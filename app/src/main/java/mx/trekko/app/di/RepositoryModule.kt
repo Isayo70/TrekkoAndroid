@@ -13,6 +13,7 @@ import mx.trekko.app.auth.local.LocalAuthRepository
 import mx.trekko.app.data.fake.FakeCatalogRepository
 import mx.trekko.app.data.fake.FakeUserRepository
 import mx.trekko.app.data.local.LocalItineraryRepository
+import mx.trekko.app.data.remote.FirestoreCatalogRepository
 import mx.trekko.app.data.repository.AuthRepository
 import mx.trekko.app.data.repository.CatalogRepository
 import mx.trekko.app.data.repository.ItineraryRepository
@@ -41,8 +42,10 @@ object RepositoryModule {
     @Provides
     @Singleton
     fun provideCatalogRepository(
-        fake: FakeCatalogRepository
-    ): CatalogRepository = fake
+        fake: FakeCatalogRepository,
+        firestore: Provider<FirestoreCatalogRepository>
+    ): CatalogRepository =
+        if (BuildConfig.USE_FAKE_DATA) fake else firestore.get()
 
     @Provides
     @Singleton
